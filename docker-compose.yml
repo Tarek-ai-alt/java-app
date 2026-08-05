@@ -1,0 +1,14 @@
+services:
+  java-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: java-app:1.0
+    container_name: java-app
+    ports:
+      - "3000:3000"
+    environment:
+      APP_NAME: java-app
+      NODE_ENV: production
+      PORT: 3000
+    restart: unless-stopped
